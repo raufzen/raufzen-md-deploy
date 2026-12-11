@@ -1,0 +1,94 @@
+#!/bin/bash
+# RAUFZEN-MD-PRO Railway One-Click Deployer
+# Usage: bash <(curl -s https://raw.githubusercontent.com/raufzen/RAUFZEN-MD-PRO/main/lib/railway.sh)
+
+set -e
+
+BOLD='\033[1m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+CYAN='\033[0;36m'
+NC='\033[0m'
+
+echo -e "${CYAN}"
+echo "╔═══════════════════════════════════════╗"
+echo "║       RAUFZEN-MD-PRO Railway Deployer        ║"
+echo "║          by RAUFZEN            ║"
+echo "╚═══════════════════════════════════════╝"
+echo -e "${NC}"
+
+# Install railway CLI if not present
+if ! command -v railway &>/dev/null; then
+    echo -e "${YELLOW}📦 Installing Railway CLI...${NC}"
+    curl -fsSL https://railway.app/install.sh | sh
+    export PATH="$HOME/.railway/bin:$PATH"
+fi
+
+# Check login
+if ! railway whoami &>/dev/null; then
+    echo -e "${YELLOW}🔑 Please login to Railway:${NC}"
+    railway login
+fi
+
+echo ""
+echo -e "${BOLD}📋 Enter your bot details:${NC}"
+echo ""
+
+read -p "$(echo -e ${CYAN}Session ID (RAUFZEN/RAUFZEN-MD-PRO_xxxxx): ${NC})" SESSION_ID
+if [ -z "$SESSION_ID" ]; then
+    echo -e "${RED}❌ Session ID is required!${NC}"
+    exit 1
+fi
+
+read -p "$(echo -e ${CYAN}Owner WhatsApp number (e.g. 923001234567): ${NC})" OWNER_NUMBER
+OWNER_NUMBER=${OWNER_NUMBER:-923000000000}
+
+read -p "$(echo -e ${CYAN}Bot name (default: RAUFZEN-MD-PRO): ${NC})" BOT_NAME
+BOT_NAME=${BOT_NAME:-RAUFZEN-MD-PRO}
+
+read -p "$(echo -e ${CYAN}MongoDB URL (recommended, press Enter to skip): ${NC})" MONGO_URL
+
+read -p "$(echo -e ${CYAN}Timezone (default: Asia/Karachi): ${NC})" TIMEZONE
+TIMEZONE=${TIMEZONE:-Asia/Karachi}
+
+echo ""
+echo -e "${YELLOW}🚀 Starting deployment...${NC}"
+echo ""
+
+# Clone if not in repo
+if [ ! -f "railway.json" ]; then
+    echo -e "${YELLOW}📦 Cloning RAUFZEN-MD-PRO repo...${NC}"
+    git clone https://github.com/raufzen/RAUFZEN-MD-PRO raufzen-md-pro-deploy
+    cd raufzen-md-pro-deploy
+fi
+
+# Init railway project
+echo -e "${YELLOW}📱 Creating Railway project...${NC}"
+railway init --name "raufzen-md-pro-bot"
+
+# Set environment variables
+echo -e "${YELLOW}⚙️ Setting environment variables...${NC}"
+railway variables set \
+    SESSION_ID="$SESSION_ID" \
+    OWNER_NUMBER="$OWNER_NUMBER" \
+    BOT_NAME="$BOT_NAME" \
+    TIMEZONE="$TIMEZONE" \
+    COMMAND_MODE="public"
+
+[ -n "$MONGO_URL" ] && railway variables set MONGO_URL="$MONGO_URL"
+
+# Deploy
+echo -e "${YELLOW}📤 Deploying to Railway (this may take 3-5 minutes)...${NC}"
+railway up --detach
+
+echo ""
+echo -e "${GREEN}╔═══════════════════════════════════════╗${NC}"
+echo -e "${GREEN}║        ✅ Deployment Complete!        ║${NC}"
+echo -e "${GREEN}╚═══════════════════════════════════════╝${NC}"
+echo ""
+echo -e "${BOLD}Logs:${NC}    railway logs"
+echo -e "${BOLD}Status:${NC}  railway status"
+echo -e "${BOLD}Open:${NC}    railway open"
+echo ""
+echo -e "${CYAN}📱 Scan QR or use Session ID to connect your WhatsApp!${NC}"

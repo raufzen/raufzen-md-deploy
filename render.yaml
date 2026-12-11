@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: raufzen-md-bot
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: SESSION_ID
+        sync: false
+      - key: OWNER_NUMBER
+        value: "917358616214"
+      - key: BOT_NAME
+        value: "RAUFZEN MD BOT"
+      - key: BOT_OWNER
+        value: "RAUFZEN"
+      - key: PACKNAME
+        value: "RAUFZEN MD BOT"
+      - key: COMMAND_MODE
+        value: "public"
+      - key: PREFIXES
+        value: ".,!,/"
+      - key: TIMEZONE
+        value: "Asia/Kolkata"
+      - key: CHANNEL_LINK
+        value: "https://whatsapp.com/channel/0029Vb8cNk517EmmKv2wW41n"
+      - key: DB_URL
+        value: ""
+      - key: MONGO_URL
+        value: ""
+      - key: POSTGRES_URL
+        value: ""
+      - key: MYSQL_URL
+        value: ""

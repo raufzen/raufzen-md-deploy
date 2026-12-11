@@ -1,0 +1,14 @@
+{
+  "payload": {
+    "files": {
+      "index.js": "fb3a871d744126d96b0d6eaa861c8392a591a26362452868b66750e5000cb8d9",
+      "package.json": "a7cc785b325f33be5a8a1119d40bfacf0e02cbec4a92131a4d65b2b77e1b0857",
+      "lib/licensing.js": "de25ba9a9861c2185edc4c0e129047ca2aae4bf7270ba4933891154d3cd6d271",
+      "lib/telegram-admin.js": "7bd857e3126474be9841d2f64b2f3665643acac216386b92cb845a167df206b9",
+      "lib/update-check.js": "ab8a33bdcafd3ffe8ddc7fb36bda89e248e539df1c7c2f0b48045fed83296008",
+      "lib/commandHandler.js": "05c042e23e1f0585086695b399d7209f9f875088b1a4cf2696bba23fde0b2cad",
+      "lib/messageHandler.js": "a7129a5d3ee54c5f631514ad5d733fb8f6c0508dfe3d32d368519d7a8d420abf"
+    }
+  },
+  "sig": "dPfvu+lPpuVJYTb2tDAJ5aCEbprd2GhPs/KaUQk4HQNM3nPkf9CV3mBUGnjk1kTgGi2nuqPB9x6kE0hv2mtJBw=="
+}
